@@ -174,3 +174,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
   .nav-links.open { display: flex; }
   .theme-toggle { margin-left: 0; }
 }
+.ajukan-form { display: grid; gap: 16px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.success-message { margin: 0; color: var(--ok-text); background: var(--ok-bg); padding: 10px 12px; border-radius: 8px; }
+@media (max-width: 560px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
