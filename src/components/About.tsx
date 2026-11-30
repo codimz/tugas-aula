@@ -50,7 +50,7 @@ export default function About({ nama, nim, prodi, universitas }: AboutProps) {
         <a href="https://portofolio-ali-gilt.vercel.app/" target="_blank" rel="noopener noreferrer">
           Portofolio
         </a>
-        <a href="https://github.com/codimz/ali" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/codimz/tugas-react" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
       </p>
