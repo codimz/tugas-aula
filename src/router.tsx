@@ -1,5 +1,11 @@
 import { createBrowserRouter } from 'react-router-dom'
-import App from './components/App'
+import RootLayout from './layouts/RootLayout'
+import AboutPage from './pages/AboutPage'
+import AjukanPage from './pages/AjukanPage'
+import AulaDetailPage from './pages/AulaDetailPage'
+import AulaListPage from './pages/AulaListPage'
+import HomePage from './pages/HomePage'
+import NotFoundPage from './pages/NotFoundPage'
 import PeminjamanDetailPage from './pages/PeminjamanDetailPage'
 import PeminjamanListPage from './pages/PeminjamanListPage'
 
@@ -7,10 +13,19 @@ const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 export const router = createBrowserRouter(
   [
-    { path: '/', element: <App /> },
-    { path: '/peminjaman', element: <PeminjamanListPage /> },
-    { path: '/peminjaman/:id', element: <PeminjamanDetailPage /> },
-    { path: '*', element: <App /> },
+    {
+      element: <RootLayout />,
+      children: [
+        { index: true, element: <HomePage /> },
+        { path: 'peminjaman', element: <PeminjamanListPage /> },
+        { path: 'peminjaman/:id', element: <PeminjamanDetailPage /> },
+        { path: 'aula', element: <AulaListPage /> },
+        { path: 'aula/:id', element: <AulaDetailPage /> },
+        { path: 'ajukan', element: <AjukanPage /> },
+        { path: 'tentang', element: <AboutPage /> },
+        { path: '*', element: <NotFoundPage /> },
+      ],
+    },
   ],
   { basename },
 )

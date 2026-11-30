@@ -1,12 +1,3 @@
-// Props: versi aplikasi ditentukan oleh komponen induk.
-interface FooterProps {
-  version: string
-}
-
-export default function Footer({ version }: FooterProps) {
-  return (
-    <footer className="foot">
-      v{version} · Data contoh buatan · React + TypeScript + Vite
-    </footer>
-  )
+export default function Footer() {
+  return <footer className="foot">© 2026 Muhammad Ali Khadim - 1247050095</footer>
 }
