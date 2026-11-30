@@ -4,6 +4,7 @@ import EventForm from './EventForm'
 import EventFilters from './EventFilters'
 import EventList from './EventList'
 import InfoPanel from './InfoPanel'
+import About from './About'
 import { seedEvents } from '../data/seed'
 import { loadFromStorage, saveToStorage } from '../storage'
 import type { EventInput, EventItem, EventStatus, FilterValue } from '../types'
@@ -113,6 +114,12 @@ export default function App() {
         registered={followedEvents}
       />
 
+      <nav className="nav" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#form-kegiatan">Form Kegiatan</a>
+        <a href="#agenda">Agenda</a>
+      </nav>
+
       <main className="layout">
         <div className="sidebar">
           <EventForm
@@ -134,7 +141,7 @@ export default function App() {
           />
         </div>
 
-        <section className="panel" aria-labelledby="list-title">
+        <section id="agenda" className="panel" aria-labelledby="list-title">
           <div className="list-head">
             <h2 id="list-title">Daftar kegiatan</h2>
             <p className="stats">{visibleEvents.length} dari {events.length} ditampilkan</p>
@@ -148,6 +155,13 @@ export default function App() {
           />
         </section>
       </main>
+
+      <About
+        nama="Muhammad Ali Khadim"
+        nim="1247050095"
+        prodi="Teknik Informatika"
+        universitas="UIN Sunan Gunung Djati Bandung"
+      />
     </div>
   )
 }

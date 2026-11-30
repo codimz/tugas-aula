@@ -61,7 +61,7 @@ export default function EventForm({ editingEvent, onSubmit, onCancel }: EventFor
   }
 
   return (
-    <section className="panel" aria-labelledby="form-title">
+    <section id="form-kegiatan" className="panel" aria-labelledby="form-title">
       <h2 id="form-title">{editingEvent ? 'Edit kegiatan' : 'Tambah kegiatan'}</h2>
       <form onSubmit={handleSubmit} autoComplete="off">
         <label>
