@@ -1,0 +1,21 @@
+.top {
+  margin-bottom: var(--space-6);
+}
+
+.prompt {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.stats {
+  margin: 0;
+  color: var(--muted);
+}
+
+.disclaimer {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}

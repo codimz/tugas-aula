@@ -1,0 +1,15 @@
+.error-message {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-4);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-bg);
+}
+
+.error-message p {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}

@@ -1,0 +1,46 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-menunggu {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-disetujui {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-ditolak {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge-seminar {
+  background: var(--secondary-soft);
+  color: var(--secondary);
+}
+
+.badge-rapat {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-workshop {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-lomba {
+  background: var(--success-bg);
+  color: var(--success);
+}

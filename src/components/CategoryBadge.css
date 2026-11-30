@@ -1,0 +1,29 @@
+.badge-netral {
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+.badge-seni {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-olahraga {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-rencana {
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+.status-dibuka {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.status-selesai {
+  background: var(--success-bg);
+  color: var(--success);
+}

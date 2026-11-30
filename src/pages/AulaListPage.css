@@ -1,0 +1,13 @@
+.aula-page {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+.aula-page .card {
+  min-width: 0;
+}
+
+.aula-page a {
+  font-weight: 700;
+}

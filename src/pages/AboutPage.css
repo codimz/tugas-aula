@@ -1,0 +1,14 @@
+.about-page {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+.about-page p {
+  max-width: 780px;
+  color: var(--muted);
+}
+
+.about-page ul {
+  overflow-wrap: anywhere;
+}

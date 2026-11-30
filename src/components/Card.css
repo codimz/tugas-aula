@@ -1,0 +1,30 @@
+.card {
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  margin-bottom: var(--space-3);
+  font-size: 1.05rem;
+}
+
+.card-footer {
+  margin-top: var(--space-4);
+}
+
+.card ul {
+  margin-bottom: 0;
+}
+
+.card p {
+  margin-bottom: var(--space-2);
+}
