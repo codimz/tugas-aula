@@ -1,23 +1,30 @@
-// ===== Type alias + union type =====
-export type TaskStatus = 'belum' | 'selesai'
-export type Priority = 'rendah' | 'sedang' | 'tinggi'
-export type FilterValue = 'semua' | TaskStatus
+// ===== Tipe data kegiatan seni & olahraga HIMTI =====
+export type Category = 'seni' | 'olahraga'
+export type EventStatus = 'rencana' | 'dibuka' | 'selesai'
+export type FilterValue = 'semua' | Category | EventStatus
 
-// ===== Interface =====
-export interface Task {
-  id: number            // primitive: number
-  title: string         // primitive: string
-  course: string
-  deadline: string      // format YYYY-MM-DD
-  priority: Priority
-  status: TaskStatus
-  done: boolean         // primitive: boolean
+// Interface: satu kegiatan dalam daftar.
+export interface EventItem {
+  id: number
+  title: string
+  category: Category
+  date: string        // format YYYY-MM-DD
+  time: string        // format HH:mm
+  location: string
+  description: string
+  quota: number
+  participants: number
+  registered: boolean
+  status: EventStatus
 }
 
-// Data yang dikirim dari form (belum punya id/status)
-export interface TaskInput {
+// Data dari formulir: belum punya id, jumlah peserta, dan status.
+export interface EventInput {
   title: string
-  course: string
-  deadline: string
-  priority: Priority
+  category: Category
+  date: string
+  time: string
+  location: string
+  description: string
+  quota: number
 }
