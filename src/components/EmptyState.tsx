@@ -1,8 +1,24 @@
-// Props opsional: pesan bisa diganti sesuai kondisi daftar.
+import Button from './Button'
+
 interface EmptyStateProps {
   message?: string
+  actionLabel?: string
+  onAction?: () => void
 }
 
-export default function EmptyState({ message = 'Belum ada kegiatan yang cocok.' }: EmptyStateProps) {
-  return <p className="empty">{message}</p>
+export default function EmptyState({
+  message = 'Belum ada data yang cocok.',
+  actionLabel,
+  onAction,
+}: EmptyStateProps) {
+  return (
+    <div className="empty-state">
+      <p className="empty">{message}</p>
+      {actionLabel && onAction && (
+        <Button variant="secondary" onClick={onAction}>
+          {actionLabel}
+        </Button>
+      )}
+    </div>
+  )
 }

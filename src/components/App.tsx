@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Header from './Header'
+import Navbar from './Navbar'
 import EventForm from './EventForm'
 import EventFilters from './EventFilters'
 import EventList from './EventList'
@@ -114,11 +115,7 @@ export default function App() {
         registered={followedEvents}
       />
 
-      <nav className="nav" aria-label="Navigasi utama">
-        <a href="#tentang">Tentang</a>
-        <a href="#form-kegiatan">Form Kegiatan</a>
-        <a href="#agenda">Agenda</a>
-      </nav>
+      <Navbar />
 
       <main className="layout">
         <div className="sidebar">

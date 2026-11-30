@@ -114,3 +114,33 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 @media (prefers-reduced-motion: no-preference) {
   .btn, .chip { transition: border-color .15s, background-color .15s, opacity .15s; }
 }
+
+:root[data-theme='terang'] {
+  color-scheme: light;
+  --bg: #f5f7f4; --surface: #ffffff; --text: #16201a; --muted: #5d6b62;
+  --line: #d9e1db; --accent: #7a0f14; --accent-ink: #ffffff; --danger: #b3261e;
+  --warn-bg: #fff1d6; --warn-text: #7a4b00; --ok-bg: #d9f5e5; --ok-text: #0b5c33;
+}
+:root[data-theme='gelap'] {
+  color-scheme: dark;
+  --bg: #0c1410; --surface: #121d17; --text: #e6efe9; --muted: #93a79a;
+  --line: #223329; --accent: #5ef2a0; --accent-ink: #062414; --danger: #ff8a80;
+  --warn-bg: #3a2d10; --warn-text: #ffd27a; --ok-bg: #123824; --ok-text: #8cf0b8;
+}
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.card-title { margin: 0 0 12px; font-size: 1.05rem; }
+.card-footer { margin-top: 14px; }
+.btn.secondary { background: transparent; color: var(--text); }
+.badge-netral { background: var(--bg); color: var(--muted); }
+.badge-seminar, .badge-workshop { background: var(--warn-bg); color: var(--warn-text); border-color: transparent; }
+.badge-rapat, .badge-menunggu { background: var(--bg); color: var(--muted); }
+.badge-lomba, .badge-disetujui { background: var(--ok-bg); color: var(--ok-text); border-color: transparent; }
+.badge-ditolak { background: #fdecea; color: var(--danger); border-color: transparent; }
+.loading, .pagination { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); }
+.spinner { width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-message, .empty-state { display: grid; gap: 10px; justify-items: start; }
+.error-message p, .empty-state p { margin: 0; color: var(--muted); }
+.field-error { color: var(--danger); font-size: .8rem; }
+.theme-toggle { margin-left: auto; }
