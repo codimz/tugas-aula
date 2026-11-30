@@ -1,8 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './components/App'
+import { RouterProvider } from 'react-router-dom'
 import { PengajuanProvider } from './context/PengajuanContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { router } from './router'
 import './style.css'
 
 // Titik masuk aplikasi: pasang komponen App ke elemen #app.
@@ -13,7 +14,7 @@ createRoot(rootElement).render(
   <StrictMode>
     <ThemeProvider>
       <PengajuanProvider>
-        <App />
+        <RouterProvider router={router} />
       </PengajuanProvider>
     </ThemeProvider>
   </StrictMode>,

@@ -144,3 +144,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .error-message p, .empty-state p { margin: 0; color: var(--muted); }
 .field-error { color: var(--danger); font-size: .8rem; }
 .theme-toggle { margin-left: auto; }
+.peminjaman-page h1 { margin-bottom: 4px; }
+.filter-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; margin: 18px 0; }
+.result-count { color: var(--muted); font-size: .9rem; }
+.list-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.list-cards .card p { margin: .35rem 0; }
+.list-cards a { color: var(--accent); font-weight: 600; }

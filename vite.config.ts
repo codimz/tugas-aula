@@ -1,9 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// base './' membuat hasil build bisa ditaruh di sub-folder website
-// (mis. https://ali-blush.vercel.app/tugas-kuliah/) maupun di root domain.
+// base '/tugas-aula/' membuat hasil build siap ditaruh di sub-folder portofolio.
 export default defineConfig({
-  base: './',
+  base: '/tugas-aula/',
   plugins: [react()],
 })
