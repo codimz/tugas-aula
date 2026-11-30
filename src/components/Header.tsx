@@ -5,16 +5,27 @@ interface HeaderProps {
   nim: string
   identity: string
   total: number
+  participants: number
   registered: number
 }
 
-export default function Header({ appName, author, nim, identity, total, registered }: HeaderProps) {
+export default function Header({
+  appName,
+  author,
+  nim,
+  identity,
+  total,
+  participants,
+  registered,
+}: HeaderProps) {
   return (
     <header className="top">
       <p className="prompt">HIMTI@agenda:~$</p>
       <h1>{appName}</h1>
       <p className="stats">{author} · NIM {nim} · {identity}</p>
-      <p className="stats">{total} kegiatan · {registered} kegiatan diikuti</p>
+      <p className="stats">
+        {total} kegiatan · {participants} peserta terdaftar · {registered} kegiatan diikuti
+      </p>
       <p className="disclaimer">Data contoh buatan untuk keperluan tugas, bukan data resmi HIMTI.</p>
     </header>
   )

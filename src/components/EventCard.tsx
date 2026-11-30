@@ -1,11 +1,14 @@
-import type { EventItem } from '../types'
+import type { EventItem, EventStatus } from '../types'
 import CategoryBadge from './CategoryBadge'
 import { statusLabel } from '../data/labels'
 
-// Props: satu kegiatan dan callback edit yang berasal dari App.
+// Props: satu kegiatan dan callback edit/hapus/status/pendaftaran dari App.
 interface EventCardProps {
   event: EventItem
   onEdit: (id: number) => void
+  onDelete: (id: number) => void
+  onStatusChange: (id: number, status: EventStatus) => void
+  onToggleRegister: (id: number) => void
 }
 
 function formatDate(iso: string): string {
@@ -18,7 +21,16 @@ function formatDate(iso: string): string {
   })
 }
 
-export default function EventCard({ event, onEdit }: EventCardProps) {
+export default function EventCard({
+  event,
+  onEdit,
+  onDelete,
+  onStatusChange,
+  onToggleRegister,
+}: EventCardProps) {
+  const isFull = event.participants >= event.quota
+  const cannotRegister = event.status === 'selesai' || (!event.registered && isFull)
+
   return (
     <li className="task">
       <div className="task-body">
@@ -34,8 +46,32 @@ export default function EventCard({ event, onEdit }: EventCardProps) {
         </p>
       </div>
       <div className="task-actions">
+        {/* Event handler status: pilihan status diteruskan ke App. */}
+        <select
+          value={event.status}
+          onChange={(e) => onStatusChange(event.id, e.target.value as EventStatus)}
+          aria-label="Ubah status kegiatan"
+        >
+          {(['rencana', 'dibuka', 'selesai'] as EventStatus[]).map((status) => (
+            <option key={status} value={status}>
+              {statusLabel[status]}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          className={`btn small ${event.registered ? 'primary' : ''}`}
+          onClick={() => onToggleRegister(event.id)}
+          disabled={cannotRegister}
+          title={cannotRegister ? 'Kuota penuh atau kegiatan selesai' : undefined}
+        >
+          {event.registered ? 'Batal ikut' : 'Daftar'}
+        </button>
         <button type="button" className="btn small" onClick={() => onEdit(event.id)}>
           Edit
+        </button>
+        <button type="button" className="btn small danger" onClick={() => onDelete(event.id)}>
+          Hapus
         </button>
       </div>
     </li>

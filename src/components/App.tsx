@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import Header from './Header'
 import EventForm from './EventForm'
 import EventFilters from './EventFilters'
 import EventList from './EventList'
 import { seedEvents } from '../data/seed'
 import { loadFromStorage, saveToStorage } from '../storage'
-import type { EventInput, EventItem, FilterValue } from '../types'
+import type { EventInput, EventItem, EventStatus, FilterValue } from '../types'
 
 const STORAGE_KEY = 'agenda-himti-v1'
 
@@ -39,6 +40,9 @@ export default function App() {
     return matchesSearch && matchesFilter
   })
 
+  const totalParticipants = events.reduce((sum, event) => sum + event.participants, 0)
+  const followedEvents = events.filter((event) => event.registered).length
+
   // Event handler dari EventForm: tambah baru atau perbarui data yang diedit.
   function handleSubmit(input: EventInput): void {
     if (editingId !== null) {
@@ -66,15 +70,47 @@ export default function App() {
     setEditingId(null)
   }
 
+  // Event handler status: mengubah status satu kegiatan.
+  function handleStatusChange(id: number, status: EventStatus): void {
+    setEvents((prev) => prev.map((event) => (event.id === id ? { ...event, status } : event)))
+  }
+
+  // Event handler hapus: konfirmasi dulu, lalu buang dari state.
+  function handleDelete(id: number): void {
+    if (!window.confirm('Hapus kegiatan ini?')) return
+    setEvents((prev) => prev.filter((event) => event.id !== id))
+    if (editingId === id) setEditingId(null)
+  }
+
+  // Event handler pendaftaran: daftar/batal dengan pengecekan kuota dan status.
+  function handleToggleRegister(id: number): void {
+    setEvents((prev) =>
+      prev.map((event) => {
+        if (event.id !== id) return event
+        if (event.registered) {
+          return {
+            ...event,
+            registered: false,
+            participants: Math.max(0, event.participants - 1),
+          }
+        }
+        if (event.status === 'selesai' || event.participants >= event.quota) return event
+        return { ...event, registered: true, participants: event.participants + 1 }
+      }),
+    )
+  }
+
   return (
     <div>
-      <header className="top">
-        <p className="prompt">mahasiswa@tugas:~$</p>
-        <h1>Dashboard Tugas Kuliah</h1>
-        <p className="stats">
-          Muhammad Ali Khadim · NIM 1247050095 · Teknik Informatika, UIN Sunan Gunung Djati Bandung
-        </p>
-      </header>
+      <Header
+        appName="Agenda Seni & Olahraga HIMTI"
+        author="Muhammad Ali Khadim"
+        nim="1247050095"
+        identity="Teknik Informatika, UIN Sunan Gunung Djati Bandung"
+        total={events.length}
+        participants={totalParticipants}
+        registered={followedEvents}
+      />
 
       <main className="layout">
         <div className="sidebar">
@@ -96,8 +132,13 @@ export default function App() {
             <h2 id="list-title">Daftar kegiatan</h2>
             <p className="stats">{visibleEvents.length} dari {events.length} ditampilkan</p>
           </div>
-          {/* Event handler edit: kirim id ke state agar form berpindah ke mode edit. */}
-          <EventList events={visibleEvents} onEdit={(id) => setEditingId(id)} />
+          <EventList
+            events={visibleEvents}
+            onEdit={(id) => setEditingId(id)}
+            onDelete={handleDelete}
+            onStatusChange={handleStatusChange}
+            onToggleRegister={handleToggleRegister}
+          />
         </section>
       </main>
     </div>
