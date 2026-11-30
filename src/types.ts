@@ -1,4 +1,4 @@
-// ===== Tipe data kegiatan seni & olahraga HIMTI =====
+// ===== Tipe data kegiatan seni & olahraga HIMATIF =====
 export type Category = 'seni' | 'olahraga'
 export type EventStatus = 'rencana' | 'dibuka' | 'selesai'
 export type FilterValue = 'semua' | Category | EventStatus

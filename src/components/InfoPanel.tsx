@@ -27,7 +27,7 @@ export default function InfoPanel({ appName, author, nim, identity }: InfoPanelP
         <div className="info-body">
           <p>{appName} dibuat sebagai contoh aplikasi React untuk tugas Pengembangan Aplikasi Web.</p>
           <p>{author} · NIM {nim} · {identity}</p>
-          <p>Seluruh data kegiatan adalah data contoh buatan, bukan data resmi HIMTI.</p>
+          <p>Seluruh data kegiatan adalah data contoh buatan, bukan data resmi HIMATIF.</p>
         </div>
       )}
     </section>

@@ -1,6 +1,6 @@
-# Agenda Seni & Olahraga HIMTI
+# Agenda Seni & Olahraga HIMATIF
 
-Aplikasi contoh berbasis React untuk mengelola dan menampilkan daftar kegiatan seni serta olahraga Himpunan Mahasiswa Teknik Informatika (HIMTI). Seluruh data kegiatan adalah **data contoh buatan**, bukan data resmi himpunan.
+Aplikasi contoh berbasis React untuk mengelola dan menampilkan daftar kegiatan seni serta olahraga Himpunan Mahasiswa Teknik Informatika (HIMATIF). Seluruh data kegiatan adalah **data contoh buatan**, bukan data resmi himpunan.
 
 ## Identitas
 - Nama: Muhammad Ali Khadim

@@ -9,7 +9,7 @@ import { seedEvents } from '../data/seed'
 import { loadFromStorage, saveToStorage } from '../storage'
 import type { EventInput, EventItem, EventStatus, FilterValue } from '../types'
 
-const STORAGE_KEY = 'agenda-himti-v1'
+const STORAGE_KEY = 'agenda-himatif-v1'
 
 export default function App() {
   // State daftar kegiatan: dimuat sekali dari localStorage saat mount.
@@ -105,7 +105,7 @@ export default function App() {
   return (
     <div>
       <Header
-        appName="Agenda Seni & Olahraga HIMTI"
+        appName="Agenda Seni & Olahraga HIMATIF"
         author="Muhammad Ali Khadim"
         nim="1247050095"
         identity="Teknik Informatika, UIN Sunan Gunung Djati Bandung"
@@ -134,7 +134,7 @@ export default function App() {
             onFilterChange={setFilter}
           />
           <InfoPanel
-            appName="Agenda Seni & Olahraga HIMTI"
+            appName="Agenda Seni & Olahraga HIMATIF"
             author="Muhammad Ali Khadim"
             nim="1247050095"
             identity="Teknik Informatika, UIN Sunan Gunung Djati Bandung"

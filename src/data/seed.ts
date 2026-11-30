@@ -1,10 +1,10 @@
 import type { EventItem } from '../types'
 
-// DATA CONTOH BUATAN untuk keperluan tugas, bukan data resmi HIMTI.
+// DATA CONTOH BUATAN untuk keperluan tugas, bukan data resmi HIMATIF.
 export const seedEvents: EventItem[] = [
   {
     id: 1,
-    title: 'Lomba Desain Poster HIMTI',
+    title: 'Lomba Desain Poster HIMATIF',
     category: 'seni',
     date: '2026-12-05',
     time: '09:00',
@@ -82,7 +82,7 @@ export const seedEvents: EventItem[] = [
   },
   {
     id: 7,
-    title: 'Fun Run HIMTI 5K',
+    title: 'Fun Run HIMATIF 5K',
     category: 'olahraga',
     date: '2026-12-20',
     time: '06:30',

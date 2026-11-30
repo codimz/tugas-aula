@@ -7,7 +7,7 @@ interface AboutProps {
 }
 
 const features = [
-  'Melihat daftar kegiatan seni dan olahraga HIMTI',
+  'Melihat daftar kegiatan seni dan olahraga HIMATIF',
   'Mencari dan memfilter kegiatan berdasarkan bidang atau status',
   'Menambah, mengedit, dan menghapus kegiatan',
   'Mengubah status kegiatan serta mendaftar sebagai peserta',
@@ -26,7 +26,7 @@ export default function About({ nama, nim, prodi, universitas }: AboutProps) {
     <section id="tentang" className="panel about" aria-labelledby="tentang-title">
       <h2 id="tentang-title">Tentang aplikasi</h2>
       <p>
-        Aplikasi ini dibuat sebagai contoh pengelolaan agenda kegiatan seni dan olahraga HIMTI.
+        Aplikasi ini dibuat sebagai contoh pengelolaan agenda kegiatan seni dan olahraga HIMATIF.
         Seluruh data di dalamnya adalah data contoh buatan, bukan data resmi himpunan.
       </p>
       <p>{nama} · NIM {nim} · {prodi} · {universitas}</p>

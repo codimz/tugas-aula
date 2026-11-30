@@ -1,7 +1,7 @@
-# AGENTS.md — Agenda Seni & Olahraga HIMTI
+# AGENTS.md — Agenda Seni & Olahraga HIMATIF
 
 ## Tema aplikasi
-Aplikasi contoh untuk mengelola dan menampilkan kegiatan seni serta olahraga Himpunan Mahasiswa Teknik Informatika (HIMTI). Seluruh data kegiatan adalah **data contoh buatan**, bukan data resmi himpunan.
+Aplikasi contoh untuk mengelola dan menampilkan kegiatan seni serta olahraga Himpunan Mahasiswa Teknik Informatika (HIMATIF). Seluruh data kegiatan adalah **data contoh buatan**, bukan data resmi himpunan.
 
 ## Identitas
 - Nama: Muhammad Ali Khadim
@@ -9,7 +9,7 @@ Aplikasi contoh untuk mengelola dan menampilkan kegiatan seni serta olahraga Him
 - Prodi: Teknik Informatika, UIN Sunan Gunung Djati Bandung
 
 ## Stack
-React + Vite + TypeScript + CSS biasa. Tidak memakai library UI/CSS tambahan. Data disimpan di `localStorage` dengan key `agenda-himti-v1`.
+React + Vite + TypeScript + CSS biasa. Tidak memakai library UI/CSS tambahan. Data disimpan di `localStorage` dengan key `agenda-himatif-v1`.
 
 ## Aturan komponen
 - Functional component dan hooks saja; tanpa class component.

@@ -20,13 +20,13 @@ export default function Header({
 }: HeaderProps) {
   return (
     <header className="top">
-      <p className="prompt">HIMTI@agenda:~$</p>
+      <p className="prompt">HIMATIF@agenda:~$</p>
       <h1>{appName}</h1>
       <p className="stats">{author} · NIM {nim} · {identity}</p>
       <p className="stats">
         {total} kegiatan · {participants} peserta terdaftar · {registered} kegiatan diikuti
       </p>
-      <p className="disclaimer">Data contoh buatan untuk keperluan tugas, bukan data resmi HIMTI.</p>
+      <p className="disclaimer">Data contoh buatan untuk keperluan tugas, bukan data resmi HIMATIF.</p>
     </header>
   )
 }
