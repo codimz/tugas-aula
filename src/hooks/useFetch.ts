@@ -17,7 +17,9 @@ export function useFetch<T>(
   const [refreshKey, setRefreshKey] = useState(0)
   const fetcherRef = useRef(fetcher)
 
-  fetcherRef.current = fetcher
+  useEffect(() => {
+    fetcherRef.current = fetcher
+  }, [fetcher])
 
   const refetch = useCallback(() => {
     setRefreshKey((key) => key + 1)

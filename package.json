@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run typecheck"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
@@ -16,7 +17,7 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   },
-  "description": "Aplikasi web sederhana untuk mengelola daftar tugas kuliah (TypeScript + Vite)",
+  "description": "Peminjaman Aula FST - Muhammad Ali Khadim",
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -24,12 +24,17 @@ export default function Navbar() {
           type="button"
           className="btn small hamburger"
           aria-expanded={open}
-          aria-label="Buka menu"
+          aria-controls="nav-utama"
+          aria-label={open ? 'Tutup menu' : 'Buka menu'}
           onClick={() => setOpen((prev) => !prev)}
         >
           Menu
         </button>
-        <nav className={`nav-links${open ? ' open' : ''}`} aria-label="Navigasi utama">
+        <nav
+          id="nav-utama"
+          className={`nav-links${open ? ' open' : ''}`}
+          aria-label="Navigasi utama"
+        >
           {links.map((link) => (
             <NavLink
               key={link.to}
@@ -41,7 +46,12 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <button type="button" className="btn small theme-toggle" onClick={toggleTema}>
+          <button
+            type="button"
+            className="btn small theme-toggle"
+            aria-pressed={tema === 'gelap'}
+            onClick={toggleTema}
+          >
             {tema === 'terang' ? 'Mode Gelap' : 'Mode Terang'}
           </button>
         </nav>

@@ -1,15 +1,15 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import ErrorMessage from '../components/ErrorMessage'
 import FormField from '../components/FormField'
 import { usePengajuan } from '../context/PengajuanContext'
-import { daftarAula } from '../data/aula'
+import { useAulaList } from '../hooks/useAulaList'
 import { useForm } from '../hooks/useForm'
-import { usePeminjaman } from '../hooks/usePeminjaman'
+import { useGabungPeminjaman } from '../hooks/useGabungPeminjaman'
 import { submitPeminjaman } from '../services/peminjamanService'
-import type { Peminjaman } from '../types/index'
+import { BATAS_ID_LOKAL } from '../types/index'
 import { todayISO, validatePeminjamanForm, type PeminjamanFormValues } from '../utils/validators'
 
 const nilaiAwal: PeminjamanFormValues = {
@@ -27,22 +27,29 @@ const nilaiAwal: PeminjamanFormValues = {
 
 export default function AjukanPage() {
   const navigate = useNavigate()
-  const { data, loading: loadingData, error: errorData, refetch: refetchData } = usePeminjaman()
+  const { data, loading: loadingData, error: errorData, refetch: refetchData } = useGabungPeminjaman()
+  const {
+    data: daftarAula,
+    loading: loadingAula,
+    error: errorAula,
+    refetch: refetchAula,
+  } = useAulaList()
   const { pengajuan, tambahPengajuan } = usePengajuan()
   const [mengirim, setMengirim] = useState(false)
   const [errorKirim, setErrorKirim] = useState<Error | null>(null)
   const [sukses, setSukses] = useState('')
+  const timerNavigasi = useRef<number | null>(null)
 
-  const semuaPeminjaman = useMemo(() => {
-    const byId = new Map<number, Peminjaman>()
-    data?.forEach((item) => byId.set(item.id, item))
-    pengajuan.forEach((item) => byId.set(item.id, item))
-    return [...byId.values()]
-  }, [data, pengajuan])
+  useEffect(
+    () => () => {
+      if (timerNavigasi.current !== null) window.clearTimeout(timerNavigasi.current)
+    },
+    [],
+  )
 
   const form = useForm<PeminjamanFormValues>({
     initialValues: nilaiAwal,
-    validate: (values) => validatePeminjamanForm(values, daftarAula, semuaPeminjaman),
+    validate: (values) => validatePeminjamanForm(values, daftarAula ?? [], data ?? []),
   })
 
   async function submitForm(): Promise<void> {
@@ -65,7 +72,8 @@ export default function AjukanPage() {
         kategori: 'seminar',
       })
 
-      const idBaru = pengajuan.reduce((maks, item) => Math.max(maks, item.id), 100) + 1
+      const idBaru =
+        pengajuan.reduce((maks, item) => Math.max(maks, item.id), BATAS_ID_LOKAL) + 1
       tambahPengajuan({
         ...hasil,
         id: idBaru,
@@ -81,7 +89,8 @@ export default function AjukanPage() {
 
       setSukses('Pengajuan berhasil dikirim.')
       form.reset()
-      window.setTimeout(() => navigate(`/peminjaman/${idBaru}`), 700)
+      if (timerNavigasi.current !== null) window.clearTimeout(timerNavigasi.current)
+      timerNavigasi.current = window.setTimeout(() => navigate(`/peminjaman/${idBaru}`), 700)
     } catch (err) {
       setErrorKirim(err instanceof Error ? err : new Error('Gagal mengirim pengajuan.'))
     } finally {
@@ -94,9 +103,14 @@ export default function AjukanPage() {
     void submitForm()
   }
 
-  if (loadingData) return <p>Memuat data pendukung...</p>
-  if (errorData) {
-    return <ErrorMessage message={errorData.message} refetch={refetchData} />
+  if (loadingData || loadingAula) return <p>Memuat data pendukung...</p>
+  if (errorData || errorAula) {
+    return (
+      <ErrorMessage
+        message={(errorData ?? errorAula)?.message ?? ''}
+        refetch={errorData ? refetchData : refetchAula}
+      />
+    )
   }
 
   const { values, errors, handleChange, handleBlur } = form
@@ -107,7 +121,7 @@ export default function AjukanPage() {
       <p className="disclaimer">DATA CONTOH, bukan data resmi fakultas.</p>
 
       <Card title="Formulir pengajuan">
-        <form className="ajukan-form" onSubmit={handleSubmit} noValidate>
+        <form className="ajukan-form" onSubmit={handleSubmit} noValidate aria-busy={mengirim}>
           <div className="form-grid">
             <FormField label="Nama peminjam" error={errors.nama}>
               <input
@@ -116,6 +130,7 @@ export default function AjukanPage() {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="Nama lengkap"
+                required
               />
             </FormField>
 
@@ -126,6 +141,7 @@ export default function AjukanPage() {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="Unit atau organisasi"
+                required
               />
             </FormField>
 
@@ -137,6 +153,7 @@ export default function AjukanPage() {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="nama@email.com"
+                required
               />
             </FormField>
 
@@ -147,6 +164,7 @@ export default function AjukanPage() {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="Minimal 5 karakter"
+                required
               />
             </FormField>
 
@@ -156,9 +174,10 @@ export default function AjukanPage() {
                 value={values.aulaId}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                required
               >
                 <option value="">Pilih aula</option>
-                {daftarAula.map((aula) => (
+                {(daftarAula ?? []).map((aula) => (
                   <option key={aula.id} value={aula.id}>
                     {aula.nama} ({aula.kapasitas} orang)
                   </option>
@@ -174,6 +193,7 @@ export default function AjukanPage() {
                 value={values.jumlahPeserta}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                required
               />
             </FormField>
 
@@ -185,6 +205,7 @@ export default function AjukanPage() {
                 value={values.tanggal}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                required
               />
             </FormField>
 
@@ -195,6 +216,7 @@ export default function AjukanPage() {
                 value={values.jamMulai}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                required
               />
             </FormField>
 
@@ -205,6 +227,7 @@ export default function AjukanPage() {
                 value={values.jamSelesai}
                 onChange={handleChange}
                 onBlur={handleBlur}
+                required
               />
             </FormField>
 
@@ -216,6 +239,7 @@ export default function AjukanPage() {
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="Minimal 20 karakter"
+                required
               />
             </FormField>
           </div>

@@ -16,11 +16,21 @@ export interface PeminjamanPayload {
 const daftarKategori: KategoriKegiatan[] = ['seminar', 'rapat', 'workshop', 'lomba']
 const daftarStatus: StatusPeminjaman[] = ['menunggu', 'disetujui', 'ditolak']
 
+interface TurunanPeminjaman {
+  aulaId: number
+  tanggal: string
+  jamMulai: string
+  jamSelesai: string
+  jumlahPeserta: number
+  kategori: KategoriKegiatan
+  status: StatusPeminjaman
+}
+
 function duaDigit(nilai: number): string {
   return String(nilai).padStart(2, '0')
 }
 
-function turunanDariId(id: number) {
+function turunanDariId(id: number): TurunanPeminjaman {
   const jamMulai = 8 + (id % 8)
   const tanggal = new Date(Date.UTC(2026, 11, 1 + (id % 28))).toISOString().slice(0, 10)
 

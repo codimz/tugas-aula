@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { Peminjaman } from '../types/index'
 
-const PER_PAGE = 10
+export const PER_PAGE = 10
 
 export interface PeminjamanFilterResult {
   items: Peminjaman[]

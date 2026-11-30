@@ -1,20 +1,11 @@
 @import './layouts/RootLayout.css';
-@import './components/App.css';
-@import './components/About.css';
 @import './components/Badge.css';
 @import './components/Button.css';
 @import './components/Card.css';
-@import './components/CategoryBadge.css';
 @import './components/EmptyState.css';
 @import './components/ErrorMessage.css';
-@import './components/EventCard.css';
-@import './components/EventFilters.css';
-@import './components/EventForm.css';
-@import './components/EventList.css';
 @import './components/Footer.css';
 @import './components/FormField.css';
-@import './components/Header.css';
-@import './components/InfoPanel.css';
 @import './components/Loading.css';
 @import './components/Navbar.css';
 @import './components/Pagination.css';
@@ -22,7 +13,6 @@
 @import './components/SelectField.css';
 @import './pages/AboutPage.css';
 @import './pages/AjukanPage.css';
-@import './pages/AulaDetailPage.css';
 @import './pages/AulaListPage.css';
 @import './pages/HomePage.css';
 @import './pages/NotFoundPage.css';
@@ -157,6 +147,48 @@ textarea {
 
 button {
   cursor: pointer;
+}
+
+.prompt {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.disclaimer {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task-meta {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.tag {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 ul,

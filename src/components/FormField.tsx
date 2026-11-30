@@ -1,21 +1,34 @@
-import type { ReactNode } from 'react'
+import { cloneElement, useId, type ReactElement } from 'react'
+
+interface FormFieldControlProps {
+  id?: string
+  'aria-invalid'?: boolean
+  'aria-describedby'?: string
+}
 
 interface FormFieldProps {
   label: string
   error?: string
-  children: ReactNode
+  children: ReactElement<FormFieldControlProps>
 }
 
 export default function FormField({ label, error, children }: FormFieldProps) {
+  const id = useId()
+  const errorId = `${id}-error`
+
   return (
-    <label className="form-field">
-      <span>{label}</span>
-      {children}
+    <div className="form-field">
+      <label htmlFor={id}>{label}</label>
+      {cloneElement(children, {
+        id,
+        'aria-invalid': Boolean(error),
+        'aria-describedby': error ? errorId : undefined,
+      })}
       {error && (
-        <span className="field-error" role="alert">
+        <span id={errorId} className="field-error" role="alert">
           {error}
         </span>
       )}
-    </label>
+    </div>
   )
 }

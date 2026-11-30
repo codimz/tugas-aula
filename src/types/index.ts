@@ -1,3 +1,5 @@
+export const BATAS_ID_LOKAL = 100
+
 export type StatusPeminjaman = 'menunggu' | 'disetujui' | 'ditolak'
 
 export type KategoriKegiatan = 'seminar' | 'rapat' | 'workshop' | 'lomba'

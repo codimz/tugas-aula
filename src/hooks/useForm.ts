@@ -8,10 +8,22 @@ interface UseFormOptions<T> {
   validate: (values: T) => FormErrors<T>
 }
 
+type FormEventTarget = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+
+export interface UseFormResult<T> {
+  values: T
+  errors: FormErrors<T>
+  touched: FormTouched<T>
+  handleChange: (event: ChangeEvent<FormEventTarget>) => void
+  handleBlur: (event: FocusEvent<FormEventTarget>) => void
+  validateAll: () => boolean
+  reset: () => void
+}
+
 export function useForm<T extends object>({
   initialValues,
   validate,
-}: UseFormOptions<T>) {
+}: UseFormOptions<T>): UseFormResult<T> {
   const [values, setValues] = useState<T>(initialValues)
   const [errors, setErrors] = useState<FormErrors<T>>({})
   const [touched, setTouched] = useState<FormTouched<T>>({})

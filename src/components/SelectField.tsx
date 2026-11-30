@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 export interface SelectOption {
   value: string
   label: string
@@ -8,19 +10,40 @@ interface SelectFieldProps {
   value: string
   options: SelectOption[]
   onChange: (value: string) => void
+  error?: string
 }
 
-export default function SelectField({ label, value, options, onChange }: SelectFieldProps) {
+export default function SelectField({
+  label,
+  value,
+  options,
+  onChange,
+  error,
+}: SelectFieldProps) {
+  const id = useId()
+  const errorId = `${id}-error`
+
   return (
-    <label className="form-field">
-      <span>{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
+    <div className="form-field">
+      <label htmlFor={id}>{label}</label>
+      <select
+        id={id}
+        value={value}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        onChange={(event) => onChange(event.target.value)}
+      >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
           </option>
         ))}
       </select>
-    </label>
+      {error && (
+        <span id={errorId} className="field-error" role="alert">
+          {error}
+        </span>
+      )}
+    </div>
   )
 }

@@ -10,6 +10,11 @@
   font-weight: 700;
 }
 
+.badge-netral {
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
 .badge-menunggu {
   background: var(--warning-bg);
   color: var(--warning);

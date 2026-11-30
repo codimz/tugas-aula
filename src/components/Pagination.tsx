@@ -1,3 +1,4 @@
+import { PER_PAGE } from '../hooks/usePeminjamanFilter'
 import Button from './Button'
 
 interface PaginationProps {
@@ -7,11 +8,11 @@ interface PaginationProps {
   onChange: (page: number) => void
 }
 
-export default function Pagination({ page, total, perPage = 10, onChange }: PaginationProps) {
+export default function Pagination({ page, total, perPage = PER_PAGE, onChange }: PaginationProps) {
   const totalPages = Math.max(1, Math.ceil(total / perPage))
 
   return (
-    <div className="pagination" aria-label="Paginasi">
+    <nav className="pagination" aria-label="Paginasi">
       <Button variant="secondary" disabled={page <= 1} onClick={() => onChange(page - 1)}>
         Sebelumnya
       </Button>
@@ -25,6 +26,6 @@ export default function Pagination({ page, total, perPage = 10, onChange }: Pagi
       >
         Berikutnya
       </Button>
-    </div>
+    </nav>
   )
 }

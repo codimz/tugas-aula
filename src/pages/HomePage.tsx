@@ -1,40 +1,16 @@
-import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Badge from '../components/Badge'
 import Card from '../components/Card'
 import EmptyState from '../components/EmptyState'
 import ErrorMessage from '../components/ErrorMessage'
 import Loading from '../components/Loading'
-import { usePengajuan } from '../context/PengajuanContext'
-import { daftarAula } from '../data/aula'
-import { usePeminjaman } from '../hooks/usePeminjaman'
-import type { Peminjaman } from '../types/index'
+import { useRingkasanHome } from '../hooks/useRingkasanHome'
 
 export default function HomePage() {
-  const { data, loading, error, refetch } = usePeminjaman()
-  const { pengajuan } = usePengajuan()
-
-  const semuaPeminjaman = useMemo(() => {
-    const byId = new Map<number, Peminjaman>()
-    data?.forEach((item) => byId.set(item.id, item))
-    pengajuan.forEach((item) => byId.set(item.id, item))
-    return [...byId.values()]
-  }, [data, pengajuan])
-
-  const terbaru = useMemo(
-    () => [...semuaPeminjaman].sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 5),
-    [semuaPeminjaman],
-  )
+  const { loading, error, refetch, terbaru, statistik } = useRingkasanHome()
 
   if (loading) return <Loading text="Memuat ringkasan aplikasi..." />
   if (error) return <ErrorMessage message={error.message} refetch={refetch} />
-
-  const statistik = [
-    { label: 'Total pengajuan', nilai: semuaPeminjaman.length },
-    { label: 'Disetujui', nilai: semuaPeminjaman.filter((item) => item.status === 'disetujui').length },
-    { label: 'Menunggu', nilai: semuaPeminjaman.filter((item) => item.status === 'menunggu').length },
-    { label: 'Jumlah aula', nilai: daftarAula.length },
-  ]
 
   return (
     <div className="home-page">

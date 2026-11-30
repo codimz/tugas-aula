@@ -9,7 +9,7 @@ import SelectField, { type SelectOption } from '../components/SelectField'
 import { usePengajuan } from '../context/PengajuanContext'
 import { useFetch } from '../hooks/useFetch'
 import { getPeminjamanById } from '../services/peminjamanService'
-import type { StatusPeminjaman } from '../types/index'
+import { BATAS_ID_LOKAL, type StatusPeminjaman } from '../types/index'
 
 const opsiStatus: SelectOption[] = [
   { value: 'menunggu', label: 'Menunggu' },
@@ -22,7 +22,7 @@ export default function PeminjamanDetailPage() {
   const navigate = useNavigate()
   const id = Number(idParam)
   const valid = Number.isFinite(id) && id > 0
-  const lokal = id > 100
+  const lokal = id > BATAS_ID_LOKAL
   const { pengajuan, hapusPengajuan, ubahStatus } = usePengajuan()
 
   const { data, loading, error, refetch } = useFetch(
@@ -45,7 +45,9 @@ export default function PeminjamanDetailPage() {
   }
 
   if (loading) return <Loading text="Memuat detail peminjaman..." />
-  if (error) return <ErrorMessage message={error.message} refetch={refetch} />
+  if (error) {
+    return <ErrorMessage message={error.message} refetch={valid ? refetch : undefined} />
+  }
   if (!item) {
     return (
       <EmptyState

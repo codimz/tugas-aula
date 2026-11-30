@@ -12,7 +12,7 @@ export default function EmptyState({
   onAction,
 }: EmptyStateProps) {
   return (
-    <div className="empty-state">
+    <div className="empty-state" role="status">
       <p className="empty">{message}</p>
       {actionLabel && onAction && (
         <Button variant="secondary" onClick={onAction}>
