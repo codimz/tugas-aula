@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/tugas-aula/(.*)",
+      "destination": "/tugas-aula/index.html"
+    }
+  ]
+}
