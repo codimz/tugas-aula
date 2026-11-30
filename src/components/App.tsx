@@ -3,6 +3,7 @@ import Header from './Header'
 import EventForm from './EventForm'
 import EventFilters from './EventFilters'
 import EventList from './EventList'
+import InfoPanel from './InfoPanel'
 import { seedEvents } from '../data/seed'
 import { loadFromStorage, saveToStorage } from '../storage'
 import type { EventInput, EventItem, EventStatus, FilterValue } from '../types'
@@ -124,6 +125,12 @@ export default function App() {
             filter={filter}
             onSearchChange={setSearch}
             onFilterChange={setFilter}
+          />
+          <InfoPanel
+            appName="Agenda Seni & Olahraga HIMTI"
+            author="Muhammad Ali Khadim"
+            nim="1247050095"
+            identity="Teknik Informatika, UIN Sunan Gunung Djati Bandung"
           />
         </div>
 
